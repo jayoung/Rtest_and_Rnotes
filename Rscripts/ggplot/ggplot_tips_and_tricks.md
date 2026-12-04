@@ -2,7 +2,7 @@ ggplot_tips_and_tricks
 ================
 Janet Young
 
-2026-09-02
+2026-12-04
 
 # Goal
 
@@ -512,7 +512,7 @@ iris_tbl |>
 
 ![](ggplot_tips_and_tricks_files/figure-gfm/unnamed-chunk-7-1.png)<!-- -->
 
-## Adding individual data points to grouped/filled boxplots and getting the aligned
+## Adding individual data points to grouped/filled boxplots and getting them aligned
 
 The trick is that we need to ‘dodge’ the points, using
 `geom_point(position=position_jitterdodge())` (or we could have used
@@ -813,6 +813,26 @@ df |>
 
 ![](ggplot_tips_and_tricks_files/figure-gfm/unnamed-chunk-23-1.png)<!-- -->
 
+Wrapping text in axis labels - probably used str_wrap on the data
+itself:
+
+``` r
+df <- data.frame(x= c(5,10,20),
+                 y= c("long category name 1 blahds f ihbxvouhga b isdgfao g oasdf",
+                     "long category name 2 askdjfhgv ub fuiuhba  ygfisdhfv dhg",
+                     "long category name 3 adjbv  hfuy  auysdfgvr"))
+
+df |>
+    mutate(y_wrap=str_wrap(y, width=25)) |>
+    ggplot(aes(x=x, y=y_wrap)) +
+    geom_point() +
+    theme_classic() +
+    labs(y="", 
+         title="use str_wrap for y axis labels")
+```
+
+![](ggplot_tips_and_tricks_files/figure-gfm/unnamed-chunk-24-1.png)<!-- -->
+
 ## Use a secondary y-axis
 
 This code uses a secondary y axis trick from the [R graph
@@ -845,7 +865,7 @@ data_secondY |>
            axis.title.y.right = element_text(color = "red")  )
 ```
 
-![](ggplot_tips_and_tricks_files/figure-gfm/unnamed-chunk-24-1.png)<!-- -->
+![](ggplot_tips_and_tricks_files/figure-gfm/unnamed-chunk-25-1.png)<!-- -->
 
 ## Discontinuous axes using `ggbreak` package
 
@@ -873,7 +893,7 @@ p2 <- p1 +
 p1 + p2
 ```
 
-![](ggplot_tips_and_tricks_files/figure-gfm/unnamed-chunk-25-1.png)<!-- -->
+![](ggplot_tips_and_tricks_files/figure-gfm/unnamed-chunk-26-1.png)<!-- -->
 
 ## Add marginal density plots
 
@@ -904,7 +924,7 @@ p1a <- ggMarginal(p1, type="density", groupColour = TRUE)
 p1a
 ```
 
-![](ggplot_tips_and_tricks_files/figure-gfm/unnamed-chunk-27-1.png)<!-- -->
+![](ggplot_tips_and_tricks_files/figure-gfm/unnamed-chunk-28-1.png)<!-- -->
 
 If we want to use patchwork to combine \>1 ggMarginal plot, we need to
 use the `wrap_elements()` function:
@@ -913,7 +933,7 @@ use the `wrap_elements()` function:
 patchwork::wrap_elements(p1a) + patchwork::wrap_elements(p1a)
 ```
 
-![](ggplot_tips_and_tricks_files/figure-gfm/unnamed-chunk-28-1.png)<!-- -->
+![](ggplot_tips_and_tricks_files/figure-gfm/unnamed-chunk-29-1.png)<!-- -->
 
 [A known issue with
 ggMarginal](https://github.com/daattali/ggExtra/issues/128) - it doesn’t
@@ -929,7 +949,7 @@ p1b <- ggMarginal(p1b, type="density", groupColour = TRUE)
 p1b
 ```
 
-![](ggplot_tips_and_tricks_files/figure-gfm/unnamed-chunk-30-1.png)<!-- -->
+![](ggplot_tips_and_tricks_files/figure-gfm/unnamed-chunk-31-1.png)<!-- -->
 
 A workaround is to use `xlim` rather than coord_cartesian. The downside
 of that is that it actually REMOVES data outside the specified range, so
@@ -945,7 +965,7 @@ p1b <- ggMarginal(p1b, type="density", groupColour = TRUE)
 p1b
 ```
 
-![](ggplot_tips_and_tricks_files/figure-gfm/unnamed-chunk-32-1.png)<!-- -->
+![](ggplot_tips_and_tricks_files/figure-gfm/unnamed-chunk-33-1.png)<!-- -->
 
 We can also do it in basic ggplot (including changing the axis limits).
 I made a function to do that - it’s called `my_ggMarginal()` and is in
@@ -1039,7 +1059,7 @@ penguins |>
                   my_subtitle = "by species")
 ```
 
-![](ggplot_tips_and_tricks_files/figure-gfm/unnamed-chunk-34-1.png)<!-- -->
+![](ggplot_tips_and_tricks_files/figure-gfm/unnamed-chunk-35-1.png)<!-- -->
 
 If we want to show \>1 of those plots together (from `my_ggMarginal`),
 we need a special function. First we add the `combine_plots = FALSE`
@@ -1063,7 +1083,7 @@ p1 <- penguins |>
 combine_myGGmarginal_plots(list(p1,p1))
 ```
 
-![](ggplot_tips_and_tricks_files/figure-gfm/unnamed-chunk-35-1.png)<!-- -->
+![](ggplot_tips_and_tricks_files/figure-gfm/unnamed-chunk-36-1.png)<!-- -->
 
 `geom_rug()` is an alternative way to show the marginal distributions:
 
@@ -1099,7 +1119,7 @@ p1 <- ggplot(mpg, aes(hwy)) +
 p1
 ```
 
-![](ggplot_tips_and_tricks_files/figure-gfm/unnamed-chunk-37-1.png)<!-- -->
+![](ggplot_tips_and_tricks_files/figure-gfm/unnamed-chunk-38-1.png)<!-- -->
 
 Maybe we want to look at the counts, or the x-axis bin boundaries - we
 can use `layer_data()`
@@ -2222,7 +2242,7 @@ p2 <- ggplot(mpg, aes(x=hwy, y=cty)) +
 p2
 ```
 
-![](ggplot_tips_and_tricks_files/figure-gfm/unnamed-chunk-39-1.png)<!-- -->
+![](ggplot_tips_and_tricks_files/figure-gfm/unnamed-chunk-40-1.png)<!-- -->
 
 `summary()` on a ggplot object:
 
@@ -2277,7 +2297,7 @@ p2b <- delete_layers(p2, idx=2)+
 p2a + p2b
 ```
 
-![](ggplot_tips_and_tricks_files/figure-gfm/unnamed-chunk-42-1.png)<!-- -->
+![](ggplot_tips_and_tricks_files/figure-gfm/unnamed-chunk-43-1.png)<!-- -->
 
 # Random test code that should go elsewhere
 
@@ -2310,7 +2330,7 @@ sessionInfo()
 
     ## R version 4.6.1 (2026-06-24)
     ## Platform: aarch64-apple-darwin23
-    ## Running under: macOS Tahoe 26.6.2
+    ## Running under: macOS Golden Gate 27.2.1
     ## 
     ## Matrix products: default
     ## BLAS:   /Library/Frameworks/R.framework/Versions/4.6/Resources/lib/libRblas.0.dylib 

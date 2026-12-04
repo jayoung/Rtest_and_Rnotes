@@ -7,7 +7,6 @@ A lot of this is quite old, and most of it is only for myself, not meant for oth
 rhino location: `~/FH_fast_storage/git_more_repos/Rtest_and_Rnotes`
 
 
-
 ## Very partial table of contents of this repo
 
 There are many files in this repo, but these are some that will probably be useful frequently:
@@ -37,6 +36,11 @@ Format a table with kable
    kable_styling(full_width = FALSE)
 ```
 
+Often I want a cleaner look where NA is shown as a blank cell - add this to the chunk:
+
+```
+options(knitr.kable.NA = '')
+```
 
 Insert an image into a .md or .Rmd document:
 ```
@@ -69,13 +73,6 @@ R colors
 - online [color chart (n=125)](https://r-graph-gallery.com/42-colors-names.html)
 - online [color chart (n=657)](https://derekogle.com/NCGraphing/resources/colors)
 - [my color_testing.Rmd script](https://github.com/jayoung/Rtest_and_Rnotes/blob/main/Rscripts/color_testing.md)
-
-
-Warnings in Rmd documents - the default is to only display certain warnings once per 8 hours (or something). Use this in an Rmd chunk to display warnings >1 every time:
-
-```
-options(lifecycle_verbosity = "warning")
-```
 
 
 ## My coding intentions
@@ -125,19 +122,11 @@ investigate [`targets` package](https://books.ropensci.org/targets/), for workfl
 
 ## Resources
 
-RStudio's [cheatsheets](http://rstudio.com/resources/cheatsheets) on various aspects of R coding.  Helps you remember function names when you're coding.
-
-A [four-part course](https://fredhutchio.github.io/r_intro/) put together by Kate Hertweck (former Hutch instructor). I think it's good.  Was updated in 2020 - not sure it will continue to be updated, but not many of the basics change.
-
-Another, more in-depth [R course](https://stat545.com/r-basics.html).
-
-R For The Rest Of Us [resources](https://rfortherestofus.com/resources)
-
-RStudio's [on-demand webinars](http://rstudio.com/resources/webinars). 
-
 [R primers](https://r-primers.andrewheiss.com)
 
 Nick Tierney's (mostly) [rstats blog](https://www.njtierney.com)
+
+R For The Rest Of Us [resources](https://rfortherestofus.com/resources)
 
 Advice on [making figures](https://github.com/MichaelClerx/making-figures/tree/main)
 
@@ -170,18 +159,13 @@ Small daily lessons:
 - [25-day advent calendaR](https://github.com/kiirsti/ggplot_adventcalendaR) providing an introduction to ggplot2
 - The 25 days of chRistmas: [an R advent calendaR](https://kiirstio.wixsite.com/kowen/post/the-25-days-of-christmas-an-r-advent-calendar)
 
-
-
-If you don't want to learn R, maybe try [grafify online](https://grafifyonline.shinyapps.io/grafify/)
-
-
 ### haven't looked yet: future
 
 [The Elements of Data Analytic Style](https://leanpub.com/datastyle) by Jeff Leek (a Leanpub book)
 
 Data Science resources [list](https://nrennie.rbind.io/data-science-resources/)
 
-`tibblify` package for turning nested lists into tibbles (e.g. could be useful for complex JSON or XML files)
+
 
 
 ## Useful packages
@@ -326,8 +310,6 @@ See also [here](http://www.sthda.com/english/wiki/ggplot2-violin-plot-easy-funct
 [`ggpattern`](https://coolbutuseless.github.io/package/ggpattern/index.html) for using patterns (or images) as fill in ggplots
 
 [`gcplyr` package](https://mikeblazanin.github.io/gcplyr/) for microbial growth curves. Can help read platereader data (with metadata) in and get it in a tidy format. Can model various parameters of growth curves, "like growth rate/doubling time, maximum density (carrying capacity), lag time, area under the curve, diauxic shifts, extinction, and more without fitting an equation for growth to your data."
-
-`ggcube` for 3d plots ggplot-style
 
 ### ggplot themes
 

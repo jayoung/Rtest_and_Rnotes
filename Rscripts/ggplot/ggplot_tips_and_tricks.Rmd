@@ -179,7 +179,7 @@ iris_tbl |>
 
 
 
-## Adding individual data points to grouped/filled boxplots and getting the aligned
+## Adding individual data points to grouped/filled boxplots and getting them aligned
 
 The trick is that we need to 'dodge' the points, using  `geom_point(position=position_jitterdodge())` (or we could have used `position_dodge` if we don't want the jitter)
 
@@ -447,6 +447,24 @@ df |>
     theme(legend.position="none")
 ```
 
+Wrapping text in axis labels - probably used str_wrap on the data itself:
+
+
+```{r, fig.height=3, fig.width=4}
+df <- data.frame(x= c(5,10,20),
+                 y= c("long category name 1 blahds f ihbxvouhga b isdgfao g oasdf",
+                     "long category name 2 askdjfhgv ub fuiuhba  ygfisdhfv dhg",
+                     "long category name 3 adjbv  hfuy  auysdfgvr"))
+
+df |>
+    mutate(y_wrap=str_wrap(y, width=25)) |>
+    ggplot(aes(x=x, y=y_wrap)) +
+    geom_point() +
+    theme_classic() +
+    labs(y="", 
+         title="use str_wrap for y axis labels")
+ 
+```
 
 ## Use a secondary y-axis
 
